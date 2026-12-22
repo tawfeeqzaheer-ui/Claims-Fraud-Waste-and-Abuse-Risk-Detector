@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthcare FWA Risk Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Healthcare FWA Risk Detector</h1>
+        <p>Fraud, Waste and Abuse Analysis System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Claims Analysis Dashboard</h2>
+            <p>
+                Analyse healthcare insurance claims and identify
+                unusual patterns related to potential Fraud,
+                Waste and Abuse.
+            </p>
+        </section>
+
+        <section class="upload-section">
+            <h2>Upload Claims Dataset</h2>
+
+            <form id="upload-form">
+                <input
+                    type="file"
+                    id="claims-file"
+                    accept=".csv"
+                    required
+                >
+
+                <button type="submit">Analyse Claims</button>
+            </form>
+
+            <p id="upload-status"></p>
+        </section>
+
+        <section class="results-section">
+            <h2>Analysis Results</h2>
+
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Claims</h3>
+                    <p id="total-claims">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Potential Fraud</h3>
+                    <p id="fraud-count">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Potential Waste</h3>
+                    <p id="waste-count">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Potential Abuse</h3>
+                    <p id="abuse-count">0</p>
+                </div>
+            </div>
+
+            <h2>Flagged Claims</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Claim ID</th>
+                        <th>Risk Score</th>
+                        <th>Potential Category</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results-table">
+                    <tr>
+                        <td colspan="4">
+                            No analysis results available.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>
+                Results indicate potential risks and require
+                human investigation. A flagged claim is not
+                proof of wrongdoing.
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
