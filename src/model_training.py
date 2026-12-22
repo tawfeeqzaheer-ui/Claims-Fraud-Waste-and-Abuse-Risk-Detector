@@ -1,8 +1,9 @@
 """
-Machine learning model training module.
+Machine Learning Model Training Module
 
-This module will train an anomaly detection model
-to identify unusual patterns in insurance claims.
+This module will identify unusual patterns related to
+potential Fraud, Waste, and Abuse (FWA) in healthcare
+insurance claims.
 """
 
-# TODO: Add model training code here.
+# TODO: Implement FWA model training.
